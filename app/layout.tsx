@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'VELANTO BY RAR | Burgers & Restaurant in DHA Multan',
-  description: 'Explore the VELANTO BY RAR restaurant concept at One Destination, DHA Multan. Discover its food menu, location and contact information.',
+  title: 'VELANTO BY RAR | Restaurant & Demonstration Menu',
+  description: 'Explore the VELANTO BY RAR restaurant concept in DHA Multan. Browse an illustrative demonstration menu; dishes, prices and ordering details require restaurant confirmation.',
   generator: 'v0.app',
   openGraph: {
     title: 'VELANTO BY RAR | Burgers & Restaurant in DHA Multan',
@@ -33,10 +33,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  themeColor: '#f1e9dc',
 }
 
 export default function RootLayout({

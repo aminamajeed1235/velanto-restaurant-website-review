@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu as MenuIcon, ShoppingBag, X } from 'lucide-react'
+import { RestaurantExperience, RestaurantProvider, useRestaurantCart } from '@/components/restaurant-experience'
 
 const navItems = [
   ['Menu', '#menu'],
@@ -11,9 +12,12 @@ const navItems = [
 ]
 
 export default function Home() {
+  return <RestaurantProvider><RestaurantSite /></RestaurantProvider>
+}
+
+function RestaurantSite() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('Burgers')
-  const categories = ['Burgers', 'Slow-cooked meats', 'Sides', 'Drinks']
+  const { count, subtotal, openCart } = useRestaurantCart()
 
   return (
     <main>
@@ -25,8 +29,8 @@ export default function Home() {
           <nav className="desktop-nav" aria-label="Main navigation">
             {navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <a className="header-order" href="#menu">Explore menu <ArrowUpRight size={15} /></a>
-          <button className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <MenuIcon />}</button>
+          <button className="header-order cart-header-button" onClick={openCart} aria-label={`Open shopping bag, ${count} items`}>Your bag <span className="cart-count">{count}</span><ShoppingBag size={15} /></button>
+          <div className="mobile-header-actions"><button className="mobile-cart-trigger" onClick={openCart} aria-label={`Open shopping bag, ${count} items`}><ShoppingBag size={19} /><span>{count}</span></button><button className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <MenuIcon />}</button></div>
         </header>
         {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navItems.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowRight size={17} /></a>)}</nav>}
         <div className="hero-copy">
@@ -51,20 +55,15 @@ export default function Home() {
         <div className="food-copy"><p className="eyebrow light">SLOW COOKED. NEVER RUSHED.</p><h2>The good<br />things take<br /><em>their time.</em></h2><p>From beef smash burgers to slow-cooked meat, the focus is on food with presence. Nothing more needs to be said.</p><a className="text-link light-link" href="#visit">Come by <ArrowRight size={15} /></a><span className="food-serial">02 — THE CRAFT OF CRAVING</span></div>
       </section>
 
-      <section className="menu-section section-pad" id="menu">
-        <div className="menu-heading"><div><p className="eyebrow">A SEAT AT THE TABLE</p><h2>Explore<br /><em>the menu.</em></h2></div><p className="menu-intro">Good things are on the menu.<br />The full details are coming soon.</p></div>
-        <div className="menu-tabs" role="tablist" aria-label="Menu categories">{categories.map((category, index) => <button key={category} role="tab" aria-selected={activeCategory === category} className={activeCategory === category ? 'active' : ''} onClick={() => setActiveCategory(category)}><span>0{index + 1}</span>{category}</button>)}</div>
-        <div className="menu-feature" role="tabpanel"><div className="menu-feature-image"><Image src={activeCategory === 'Slow-cooked meats' ? '/velanto-brisket.png' : '/velanto-hero.png'} alt={activeCategory === 'Slow-cooked meats' ? 'Editorial image of slow-cooked beef' : 'Editorial image of a smash burger'} fill sizes="(max-width: 760px) 100vw, 50vw" /></div><div className="menu-feature-copy"><p className="eyebrow">{activeCategory.toUpperCase()}</p><h3>Something<br /><em>worth savouring.</em></h3><p>Menu details and pricing are being confirmed with the restaurant. Check back soon for the complete selection.</p><span className="menu-note">MENU CONTENT TO BE CONFIRMED</span></div></div>
-        <p className="disclaimer">Menu categories shown for demonstration. Dishes, availability and prices have not been supplied or verified.</p>
-      </section>
+      <RestaurantExperience />
 
       <section className="visit-section" id="visit">
         <div className="visit-title"><p className="eyebrow light">MAKE AN EVENING OF IT</p><h2>Come find<br /><em>your table.</em></h2></div>
-        <div className="visit-info"><div><p className="eyebrow light">VELANTO BY RAR</p><p>Outlet #7 &amp; 8, One Destination<br />Sector C, DHA, Multan 60000<br />Pakistan</p></div><div className="visit-actions"><a className="button button-light" href="https://maps.google.com/?q=Outlet+7+8+One+Destination+DHA+Multan" target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={15} /></a><p className="provisional">Address and directions are provided for reference; please confirm before visiting.</p></div></div>
+        <div className="visit-info"><div><p className="eyebrow light">VELANTO BY RAR</p><p>Outlet #7 &amp; 8, One Destination<br />Sector C, DHA, Multan 60000<br />Pakistan</p></div><div className="visit-actions"><span className="provisional">The exact map pin has not been verified, so directions are not available yet. Please confirm the address before visiting.</span></div></div>
       </section>
 
       <footer className="site-footer"><a className="wordmark" href="#home">VELANTO <span>BY RAR</span></a><p>Outlet #7 &amp; 8, One Destination · DHA, Multan</p><a href="#home" className="back-top">Back to top <ArrowUpRight size={14} /></a><small>Independent website concept · © 2026</small></footer>
-      <a className="mobile-menu-cta" href="#menu">Explore menu <ArrowRight size={16} /></a>
+      <button className="mobile-menu-cta" onClick={openCart}><ShoppingBag size={16} /> View bag <span>{count} items</span><strong>Rs. {new Intl.NumberFormat('en-PK').format(subtotal)}</strong></button>
     </main>
   )
 }
