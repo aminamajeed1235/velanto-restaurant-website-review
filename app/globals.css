@@ -83,7 +83,7 @@ button { font: inherit; }
 .eyebrow { margin: 0; color: var(--burgundy); font-size: 10px; letter-spacing: .19em; line-height: 1.5; font-weight: 700; }
 .eyebrow.light { color: #d7b99b; }
 .hero-copy h1, .intro h2, .food-copy h2, .menu-heading h2, .visit-title h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.055em; }
-.hero-copy h1 { font-size: clamp(76px, 10.4vw, 148px); line-height: .82; margin: 27px 0 31px; text-transform: uppercase; }
+.hero-copy h1 { font-size: clamp(76px, 8.2vw, 116px); line-height: .84; margin: 27px 0 31px; text-transform: uppercase; }
 .hero-copy h1 em, .intro h2 em, .food-copy h2 em, .menu-heading h2 em, .menu-feature-copy h3 em, .visit-title h2 em { color: var(--caramel); font-weight: 400; }
 .hero-copy h1 em { text-transform: lowercase; }
 .hero-note { font-size: 14px; line-height: 1.8; color: rgba(255,250,243,.8); margin: 0 0 29px; }
@@ -180,7 +180,7 @@ button { font: inherit; }
   .mobile-toggle { width: 40px; height: 40px; }
   .mobile-nav { top: 70px; }
   .hero-copy { left: 7%; right: 5%; top: 48%; transform: translateY(-37%); }
-  .hero-copy h1 { font-size: clamp(67px, 17vw, 98px); margin: 23px 0 25px; }
+  .hero-copy h1 { font-size: clamp(65px, 15vw, 80px); margin: 23px 0 25px; }
   .hero-note { font-size: 13px; }
   .hero-bottom { left: 7%; right: 7%; bottom: 22px; font-size: 7px; }
   .hero-bottom a { width: 34px; height: 34px; }

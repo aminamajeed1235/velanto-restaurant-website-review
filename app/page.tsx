@@ -31,7 +31,7 @@ export default function Home() {
         {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navItems.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowRight size={17} /></a>)}</nav>}
         <div className="hero-copy">
           <p className="eyebrow light">DHA MULTAN <span>—</span> PAKISTAN</p>
-          <h1>Made to<br />make you <em>crave.</em></h1>
+          <h1>Made to<br />make you<br /><em>crave.</em></h1>
           <p className="hero-note">Bold flavours. Slow-cooked goodness.<br />A better kind of burger experience.</p>
           <a className="button button-light" href="#menu">Explore the menu <ArrowRight size={16} /></a>
         </div>
