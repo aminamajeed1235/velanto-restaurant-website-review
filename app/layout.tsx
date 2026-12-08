@@ -8,12 +8,12 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'The Cut Price — Everyday Finds, Better Prices',
-  description: 'Browse a product-led catalogue of newborn and baby essentials, fashion, kidswear, home essentials and more.',
+  title: 'The Cut Price — Fashion, Home & Everyday Finds',
+  description: 'Explore The Cut Price departments for men, women, kids, newborn, home essentials, beauty, electronics, stationery and more.',
   generator: 'v0.app',
   openGraph: {
-    title: 'The Cut Price — Everyday Finds, Better Prices',
-    description: 'A modern storefront concept shaped around real The Cut Price products and collections.',
+    title: 'The Cut Price — Fashion, Home & Everyday Finds',
+    description: 'Shop across The Cut Price departments: men, women, kids, newborn, home essentials, beauty, electronics, stationery and more.',
     type: 'website',
   },
 }

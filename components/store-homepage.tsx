@@ -2,8 +2,8 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Mail, Search } from 'lucide-react'
-import { FormEvent, useMemo, useState } from 'react'
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone, Search } from 'lucide-react'
+import { useMemo } from 'react'
 import { collections } from '@/lib/collections'
 import { discountPercent, formatPrice } from '@/lib/store-utils'
 import type { StoreProduct } from '@/lib/store-data'
@@ -31,21 +31,22 @@ function SearchResults({ products, query }: { products: StoreProduct[]; query: s
 }
 
 export function StoreHomePage({ products, query }: { products: StoreProduct[]; query: string }) {
-  const [email, setEmail] = useState('')
-  const [newsletterMessage, setNewsletterMessage] = useState('')
   const primaryCollections = collections.filter((collection) => collection.primary)
   const otherCollections = collections.filter((collection) => !collection.primary)
   const deals = [...products].filter((product) => product.available && discountPercent(product) > 0).sort((a, b) => discountPercent(b) - discountPercent(a)).slice(0, 4)
   const heroProduct = products.find((product) => product.slug === 'olive-green-knit-slip-on-sneakers-for-men-mjs267') ?? products[0]
   const babyProducts = products.filter((product) => product.collectionHandle === 'newborn-baby').slice(0, 3)
   const homeProducts = products.filter((product) => product.collectionHandle === 'home-essentials').slice(0, 2)
-  const categoryImages = useMemo(() => new Map(primaryCollections.map((collection) => [collection.slug, products.find((product) => product.collectionHandle === collection.slug)?.imageUrl])), [primaryCollections, products])
-
-  const handleNewsletter = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setNewsletterMessage('Newsletter sign-up is not connected in this preview; your address was not saved.')
-    setEmail('')
-  }
+  const categoryImages = useMemo(() => new Map(primaryCollections.map((collection) => {
+    const product = collection.slug === 'new-arrivals'
+      ? products.find((item) => item.featured) ?? products[0]
+      : collection.slug === 'beauty-personal-care'
+        ? products.find((item) => ['fragrances', 'cosmetics'].includes(item.category))
+        : collection.slug === 'birthday-party'
+          ? products.find((item) => item.category === 'toys')
+          : products.find((item) => item.collectionHandle === collection.slug || item.category === collection.slug)
+    return [collection.slug, product?.imageUrl] as const
+  })), [primaryCollections, products])
 
   if (query.trim()) return <SearchResults products={products} query={query} />
 
@@ -53,14 +54,13 @@ export function StoreHomePage({ products, query }: { products: StoreProduct[]; q
     <section className="home-hero" aria-labelledby="home-title">
       <div className="hero-frame">
         <div className="hero-copy">
-          <p className="eyebrow">A LITTLE OF EVERYTHING</p>
-          <h1 id="home-title" className="font-serif">Everyday finds.<br /><span>Cut prices.</span></h1>
-          <p>Newborn essentials, family fashion, home helpers and more — all in one place.</p>
+          <p className="eyebrow">THE CUT PRICE · PAKISTAN</p>
+          <h1 id="home-title" className="font-serif">Good finds.<br /><span>Better prices.</span></h1>
+          <p>Men, women, kids, newborn, home and everyday essentials — all in one place.</p>
           <Link className="button button-primary" href="/collections/all">Shop the catalogue <ArrowRight size={15} /></Link>
         </div>
         <div className="hero-image-stage">
           {heroProduct && <Image src={heroProduct.imageUrl} alt={heroProduct.title} fill priority loading="eager" sizes="(max-width: 640px) 100vw, 52vw" unoptimized />}
-          <span className="hero-marker">FIND<br />YOUR<br />FAVOURITE</span>
           {heroProduct && <Link className="hero-product-note" href={`/products/${heroProduct.slug}`}>
             <span>Featured find</span><strong>{heroProduct.title}</strong><b>{formatPrice(heroProduct.price)}</b>
           </Link>}
@@ -70,12 +70,15 @@ export function StoreHomePage({ products, query }: { products: StoreProduct[]; q
     </section>
 
     <section className="home-section" aria-labelledby="departments-title">
-      <div className="section-heading"><div><p className="eyebrow">SHOP BY DEPARTMENT</p><h2 id="departments-title">Find your corner.</h2></div><p>One store, many kinds of good finds. Start with what you came for.</p></div>
+      <div className="section-heading"><div><p className="eyebrow">SHOP BY DEPARTMENT</p><h2 id="departments-title">Explore every department.</h2></div><p>Browse the same major departments featured on The Cut Price store.</p></div>
       <div className="department-grid">
-        {primaryCollections.map((collection, index) => <Link className="department-tile" href={`/collections/${collection.slug}`} key={collection.slug}>
-          {categoryImages.get(collection.slug) && <Image src={categoryImages.get(collection.slug)!} alt="" fill sizes="(max-width: 640px) 46vw, 24vw" unoptimized />}
-          <span className="tile-index">0{index + 1}</span><span className="department-tile-copy"><span>{collection.title}</span><ArrowUpRight size={19} /></span>
-        </Link>)}
+        {primaryCollections.map((collection) => {
+          const imageUrl = categoryImages.get(collection.slug)
+          return <Link className={`department-tile${imageUrl ? '' : ' is-text-only'}`} href={`/collections/${collection.slug}`} key={collection.slug}>
+            {imageUrl && <Image src={imageUrl} alt="" fill sizes="(max-width: 640px) 46vw, (max-width: 900px) 30vw, 18vw" unoptimized />}
+            <span className="department-tile-copy"><span>{collection.title}</span><ArrowUpRight size={19} /></span>
+          </Link>
+        })}
       </div>
     </section>
 
@@ -105,10 +108,13 @@ export function StoreHomePage({ products, query }: { products: StoreProduct[]; q
       <div className="product-grid">{products.slice(0, 8).map((product, index) => <StoreProductCard key={product.slug} product={product} priority={index < 2} />)}</div>
     </section>
 
-    <section className="newsletter-band" aria-labelledby="newsletter-title">
-      <div><p className="eyebrow">GOOD FINDS, IN YOUR INBOX</p><h2 id="newsletter-title">Keep an eye out.</h2><p>Newsletter delivery is not connected in this prototype. Submitting will not save your address.</p></div>
-      <form className="newsletter-form" onSubmit={handleNewsletter}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" required autoComplete="email" /><button type="submit">Join the list <Mail size={14} /></button></form>
-      {newsletterMessage && <p className="newsletter-status" role="status">{newsletterMessage}</p>}
+    <section className="contact-band" aria-labelledby="contact-title">
+      <div className="contact-intro"><p className="eyebrow">CONTACT THE CUT PRICE</p><h2 id="contact-title">Need a hand?</h2><p>The team aims to respond to email within 24 hours.</p></div>
+      <div className="contact-details">
+        <a href="mailto:info@thecutprice.com"><Mail size={18} aria-hidden="true" /><span><small>Email</small><strong>info@thecutprice.com</strong></span></a>
+        <a href="tel:+923362418969"><Phone size={18} aria-hidden="true" /><span><small>Call · 10 AM–5 PM</small><strong>+92 336 2418969</strong></span></a>
+        <a href="https://wa.me/923201931990" target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /><span><small>WhatsApp orders</small><strong>+92 320 1931990</strong></span></a>
+      </div>
     </section>
   </>
 }

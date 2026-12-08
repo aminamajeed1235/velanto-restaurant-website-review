@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -28,10 +29,10 @@ export function StoreHeader({ products }: { products: StoreProduct[] }) {
 
   return (
     <>
-      <div className="announcement-bar"><span>THE CUT PRICE</span><span>Everyday finds from across the catalogue</span><Link href="/collections/all">Explore all finds <span aria-hidden="true">↗</span></Link></div>
+      <div className="announcement-bar"><span>THE CUT PRICE</span><a href="https://wa.me/923201931990" target="_blank" rel="noopener noreferrer">WhatsApp orders · +92 320 1931990</a><Link href="/collections/all">Explore all finds <span aria-hidden="true">↗</span></Link></div>
       <header className="store-header">
         <div className="header-main">
-          <Link className="store-wordmark" href="/" aria-label="The Cut Price home"><span>THE CUT</span><strong>PRICE<span>.</span></strong></Link>
+          <Link className="store-wordmark" href="/" aria-label="The Cut Price home"><Image className="store-logo" src="/the-cut-price-logo.png" alt="The Cut Price" width={80} height={80} priority /></Link>
           <form className={`header-search${searchOpen ? ' is-open' : ''}`} role="search" onSubmit={submitSearch}>
             <label className="sr-only" htmlFor="store-search">Search products</label>
             <Search size={17} aria-hidden="true" />
@@ -49,14 +50,14 @@ export function StoreHeader({ products }: { products: StoreProduct[] }) {
           </div>
         </div>
         <nav className={`department-nav${menuOpen ? ' is-open' : ''}`} aria-label="Shop departments">
-          <Link href="/collections/newborn-baby" onClick={() => setMenuOpen(false)}>Newborn & Baby</Link>
-          <Link href="/collections/mens-fashion" onClick={() => setMenuOpen(false)}>Men&apos;s Fashion</Link>
-          <Link href="/collections/kids-girls" onClick={() => setMenuOpen(false)}>Kids & Girls</Link>
-          <Link href="/collections/home-essentials" onClick={() => setMenuOpen(false)}>Home Essentials</Link>
+          <Link href="/collections/new-arrivals" onClick={() => setMenuOpen(false)}>New Arrivals</Link>
+          <Link href="/collections/mens-fashion" onClick={() => setMenuOpen(false)}>Men</Link>
+          <Link href="/collections/kids-girls" onClick={() => setMenuOpen(false)}>Kids</Link>
+          <Link href="/collections/newborn-baby" onClick={() => setMenuOpen(false)}>New Born</Link>
           <details className="department-menu">
             <summary>More departments <span aria-hidden="true">⌄</span></summary>
             <div className="department-mega-panel">
-              {collections.filter((collection) => !collection.primary).map((collection) => <Link key={collection.slug} href={`/collections/${collection.slug}`} onClick={() => setMenuOpen(false)}>{collection.title}<span aria-hidden="true">↗</span></Link>)}
+              {collections.filter((collection) => !['new-arrivals', 'mens-fashion', 'kids-girls', 'newborn-baby'].includes(collection.slug)).map((collection) => <Link key={collection.slug} href={`/collections/${collection.slug}`} onClick={() => setMenuOpen(false)}>{collection.title}<span aria-hidden="true">↗</span></Link>)}
               <Link href="/collections/all" onClick={() => setMenuOpen(false)}>All catalog finds <span aria-hidden="true">↗</span></Link>
             </div>
           </details>
