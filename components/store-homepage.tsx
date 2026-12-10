@@ -38,13 +38,14 @@ export function StoreHomePage({ products, query }: { products: StoreProduct[]; q
   const babyProducts = products.filter((product) => product.collectionHandle === 'newborn-baby').slice(0, 3)
   const homeProducts = products.filter((product) => product.collectionHandle === 'home-essentials').slice(0, 2)
   const categoryImages = useMemo(() => new Map(primaryCollections.map((collection) => {
-    const product = collection.slug === 'new-arrivals'
-      ? products.find((item) => item.featured) ?? products[0]
+    const collectionProducts = collection.slug === 'new-arrivals'
+      ? products
       : collection.slug === 'beauty-personal-care'
-        ? products.find((item) => ['fragrances', 'cosmetics'].includes(item.category))
+        ? products.filter((item) => ['fragrances', 'cosmetics'].includes(item.category) || ['fragrances', 'cosmetics'].includes(item.collectionHandle))
         : collection.slug === 'birthday-party'
-          ? products.find((item) => item.category === 'toys')
-          : products.find((item) => item.collectionHandle === collection.slug || item.category === collection.slug)
+          ? products.filter((item) => item.category === 'toys' || item.collectionHandle === collection.slug)
+          : products.filter((item) => item.collectionHandle === collection.slug || item.category === collection.slug)
+    const product = collectionProducts.find((item) => item.featured && item.imageUrl) ?? collectionProducts.find((item) => item.imageUrl)
     return [collection.slug, product?.imageUrl] as const
   })), [primaryCollections, products])
 
